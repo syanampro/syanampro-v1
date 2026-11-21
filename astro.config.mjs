@@ -8,7 +8,7 @@ dotenv.config();
 
 // Use localhost for development, production URL for build
 const siteUrl = import.meta.env.PROD
-  ? 'https://syanam.pro'
+  ? 'https://synmx.digital360.id'
   : 'http://localhost:4321';
 
 export default defineConfig({

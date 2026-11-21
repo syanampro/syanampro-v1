@@ -197,7 +197,7 @@
 		<div class="container">
 			<header>
 				<h1>Sitemap</h1>
-				<p class="subtitle">syanam.pro — XML Sitemap</p>
+				<p class="subtitle">synmx.digital360.id — XML Sitemap</p>
 				<div class="stats">
 					<div class="stat">
 						<div class="stat-label">Total URLs</div>
@@ -258,7 +258,7 @@
 			</main>
 
 			<footer>
-				<p><a href="/">← Back to syanam.pro</a></p>
+				<p><a href="/">← Back to synmx.digital360.id</a></p>
 			</footer>
 		</div>
 	</body>

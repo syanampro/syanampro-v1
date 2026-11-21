@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap Index
-Sitemap: https://syanam.pro/sitemap-index.xml
+Sitemap: https://synmx.digital360.id/sitemap-index.xml
 
 # Allow specific directories
 Allow: /images/

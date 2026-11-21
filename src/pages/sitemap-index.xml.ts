@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = (context) => {
   // Remove trailing slash from siteUrl
-  const siteUrl = context.site?.toString().replace(/\/$/, '') || 'https://syanam.pro';
+  const siteUrl = context.site?.toString().replace(/\/$/, '') || 'https://synmx.digital360.id';
   const today = new Date().toISOString().split('T')[0];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

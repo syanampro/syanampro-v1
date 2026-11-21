@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const currentPath = Astro.url.pathname;
+const lang = 'en';
+
+const title = 'About Syaiful Anam – Founder of SynmX, Formerly SyanamPro';
+const description = 'SynmX, formerly known as SyanamPro, is the evolution of Syaiful Anam’s personal technology brand.';
+---
+
+<Layout title={title} description={description} lang={lang} person>
+	<div class="container">
+		<Header currentPath={currentPath} lang={lang} />
+
+		<main class="main-content">
+			<div class="about-content">
+				<h1>The Evolution of SynmX</h1>
+				<p>SynmX, formerly known as SyanamPro, is the evolution of my personal technology brand.</p>
+				<p>What started as SyanamPro has grown into a broader identity that represents my journey across software engineering, artificial intelligence, business systems, and digital innovation.</p>
+				<p>While the name has evolved, the person, experience, and commitment to building meaningful digital solutions remain the same.</p>
+				<p class="about-quote">SyanamPro was the beginning. SynmX is the next chapter.</p>
+			</div>
+		</main>
+
+		<Footer lang={lang} />
+	</div>
+</Layout>
+
+<style>
+	.main-content {
+		min-height: calc(100vh - 200px);
+	}
+
+	.about-content {
+		padding: var(--spacing-xl) 0;
+		max-width: 600px;
+		margin: 0 auto;
+	}
+
+	.about-content p {
+		color: var(--color-text-secondary);
+		font-size: 1.125rem;
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.about-quote {
+		color: var(--color-text) !important;
+		font-weight: 600;
+	}
+</style>

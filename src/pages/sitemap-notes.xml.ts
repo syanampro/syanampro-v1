@@ -5,7 +5,7 @@ export const prerender = false;
 
 export const GET: APIRoute = async (context) => {
   // Remove trailing slash from siteUrl to avoid double slashes
-  const siteUrl = context.site?.toString().replace(/\/$/, '') || 'https://syanam.pro';
+  const siteUrl = context.site?.toString().replace(/\/$/, '') || 'https://synmx.digital360.id';
 
   // Get all published notes for both languages
   const notesEn = await getAllNotes('en');

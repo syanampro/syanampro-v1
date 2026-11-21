@@ -113,7 +113,7 @@
 		<div class="container">
 			<header>
 				<h1>Sitemap Index</h1>
-				<p class="subtitle">syanam.pro — XML Sitemap Index</p>
+				<p class="subtitle">synmx.digital360.id — XML Sitemap Index</p>
 			</header>
 
 			<main class="sitemap-list">
@@ -145,7 +145,7 @@
 			</main>
 
 			<footer>
-				<p><a href="/">← Back to syanam.pro</a></p>
+				<p><a href="/">← Back to synmx.digital360.id</a></p>
 			</footer>
 		</div>
 	</body>

@@ -3,73 +3,87 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://syanam.pro/</loc>
+    <loc>https://synmx.digital360.id/</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://syanam.pro/id/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://synmx.digital360.id/id/"/>
   </url>
   <url>
-    <loc>https://syanam.pro/journey</loc>
+    <loc>https://synmx.digital360.id/journey</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://syanam.pro/id/journey"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://synmx.digital360.id/id/journey"/>
   </url>
   <url>
-    <loc>https://syanam.pro/log</loc>
+    <loc>https://synmx.digital360.id/log</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://syanam.pro/id/log"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://synmx.digital360.id/id/log"/>
   </url>
   <url>
-    <loc>https://syanam.pro/notes</loc>
+    <loc>https://synmx.digital360.id/notes</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://syanam.pro/id/notes"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://synmx.digital360.id/id/notes"/>
   </url>
   <url>
-    <loc>https://syanam.pro/connect</loc>
+    <loc>https://synmx.digital360.id/connect</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://syanam.pro/id/connect"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://synmx.digital360.id/id/connect"/>
   </url>
   <url>
-    <loc>https://syanam.pro/id/</loc>
+    <loc>https://synmx.digital360.id/id/</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://syanam.pro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://synmx.digital360.id/"/>
   </url>
   <url>
-    <loc>https://syanam.pro/id/journey</loc>
+    <loc>https://synmx.digital360.id/id/journey</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://syanam.pro/journey"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://synmx.digital360.id/journey"/>
   </url>
   <url>
-    <loc>https://syanam.pro/id/log</loc>
+    <loc>https://synmx.digital360.id/id/log</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://syanam.pro/log"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://synmx.digital360.id/log"/>
   </url>
   <url>
-    <loc>https://syanam.pro/id/notes</loc>
+    <loc>https://synmx.digital360.id/id/notes</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://syanam.pro/notes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://synmx.digital360.id/notes"/>
   </url>
   <url>
-    <loc>https://syanam.pro/id/connect</loc>
+    <loc>https://synmx.digital360.id/id/connect</loc>
     <lastmod>2025-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://syanam.pro/connect"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://synmx.digital360.id/connect"/>
+  </url>
+  <url>
+    <loc>https://synmx.digital360.id/about</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://synmx.digital360.id/id/about"/>
+  </url>
+  <url>
+    <loc>https://synmx.digital360.id/id/about</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://synmx.digital360.id/about"/>
   </url>
 </urlset>

@@ -48,6 +48,11 @@ const basePath = getBasePath(currentPath);
 
 const navItems = [
 	{
+		href: getLocalizedPath('/about', lang),
+		label: lang === 'id' ? 'Tentang' : 'About',
+		active: getBasePath(currentPath) === '/about'
+	},
+	{
 		href: getLocalizedPath('/journey', lang),
 		label: lang === 'id' ? 'Perjalanan' : 'Journey',
 		active: getBasePath(currentPath) === '/journey'
