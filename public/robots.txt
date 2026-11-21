@@ -1,14 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Sitemap Index
 Sitemap: https://synmx.digital360.id/sitemap-index.xml
-
-# Allow specific directories
-Allow: /images/
-Allow: /css/
-Allow: /js/
-
-# Block specific files if any
-Disallow: /_astro/
-Disallow: /.git/
