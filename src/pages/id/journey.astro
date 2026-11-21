@@ -212,7 +212,7 @@ const description = 'Ikuti perjalanan saya dari desainer multitalenta hingga ent
 		width: 32px;
 		height: 32px;
 		background-color: var(--color-accent);
-		color: white;
+		color: var(--color-background);
 		border-radius: 50%;
 		display: flex;
 		align-items: center;
@@ -353,7 +353,12 @@ const description = 'Ikuti perjalanan saya dari desainer multitalenta hingga ent
 	}
 
 	.milestones li::before {
-		content: '📅';
+		content: '';
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background-color: var(--color-text-light);
+		top: 0.8em;
 		position: absolute;
 		left: 0;
 	}
@@ -732,6 +737,5 @@ const description = 'Ikuti perjalanan saya dari desainer multitalenta hingga ent
 		.tool-tag {
 			font-size: 0.8125rem;
 		}
-	}
 	}
 </style>

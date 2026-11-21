@@ -8,7 +8,7 @@ Acuan lokal proyek pribadi (tidak masuk memory/kalender). Prinsip: **SynmX is th
 |---|---|---|
 | Brand | SynmX ("A Lifelong Builder") | SyanamPro |
 | Website | https://synmx.digital360.id | https://syanam.pro |
-| Owner | Syaiful Anam, Software Engineer | idem |
+| Owner | Syaiful Anam, Principal Engineer at Digital360 (Business System Manager, Vido Garment, part-time) | idem |
 | Fokus | Software engineering, AI, business systems, digital innovation | - |
 
 Digital360 = ekosistem/afiliasi pekerjaan, BUKAN pemilik brand SynmX.
@@ -23,10 +23,10 @@ About, bagian "The Evolution of SynmX": *SynmX, formerly known as SyanamPro, is 
 
 ## SEO
 
-- Home title: `SynmX – Syaiful Anam | Software Engineer & Technology Builder`
+- Home title: `SynmX – Syaiful Anam | Principal Engineer & Technology Builder`
 - About title: `About Syaiful Anam – Founder of SynmX, Formerly SyanamPro`
 - Brand History title: `SyanamPro to SynmX – The Evolution of My Personal Brand`
-- Home meta: `Syaiful Anam is a software engineer behind SynmX, formerly known as SyanamPro, building software, AI solutions, business systems, and digital innovation.`
+- Home meta: `Syaiful Anam is a Principal Engineer at Digital360 behind SynmX, formerly known as SyanamPro, building scalable web solutions, digital infrastructure, and business automation.`
 - Keyword primer: Syaiful Anam, SynmX, Software Engineer Syaiful Anam. Sekunder: SyanamPro, SyanamPro SynmX, AI Developer, Software Engineering, Business Systems, Digital Innovation. Tanpa stuffing.
 - JSON-LD `Person` (home + about): `@id` `https://synmx.digital360.id/#person`, `alternateName` ["SynmX","SyanamPro"], `jobTitle` Software Engineer, `sameAs` hanya profil terverifikasi. Tanpa schema Organization.
 - Open Graph: type website, title `SynmX – Syaiful Anam`, description `A Lifelong Builder. Building software, AI solutions, business systems, and digital innovation.`, url `https://synmx.digital360.id/`, site_name `SynmX`, image = foto profil yang sudah ada (URL absolut), bukan `og-image.png`.
@@ -71,3 +71,7 @@ Menghapus sejarah SyanamPro · mengklaim SynmX tak terkait SyanamPro · dua bran
 2. Hosting target `synmx.digital360.id`: tetap Netlify atau pindah?
 3. `syanam.pro` masih dikuasai (untuk 301)?
 4. Konten halaman/bahasa ID tetap dipertahankan?
+
+## Acuan LinkedIn (21 Nov 2026)
+
+Headline: Principal Engineer at Digital360 | Building Scalable Web Solutions, Digital Infrastructure & Business Automation. Pengalaman: Principal Engineer Digital360 (Okt 2020-kini); Business System Manager Vido Garment (part-time, Okt 2022-kini); IT Support Gravcode Studio (2017-2020). LinkedIn belum menyebut SynmX, perlu disamakan.
