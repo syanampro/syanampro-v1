@@ -2,7 +2,7 @@
 title: "Panduan Penulisan Artikel Catatan"
 category: "Guide"
 publishedDate: 2025-06-28
-status: "published"
+status: "draft"
 title_en: "Article Writing Guide for Notes"
 title_id: "Panduan Penulisan Artikel Catatan"
 category_en: "Guide"

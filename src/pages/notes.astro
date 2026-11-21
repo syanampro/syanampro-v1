@@ -81,6 +81,8 @@ const createNoteCard = (note: typeof initialNotes[0]) => `
 					</p>
 				</div>
 
+				{totalNotes > 0 && (
+				<>
 				<div class="search-section">
 					<input
 						type="text"
@@ -100,6 +102,8 @@ const createNoteCard = (note: typeof initialNotes[0]) => `
 						</button>
 					))}
 				</div>
+				</>
+				)}
 
 				<!-- Skeleton loader - shown during filter/search -->
 				<div id="skeleton-container" class="skeleton-loading" aria-hidden="true">

@@ -16,6 +16,8 @@ export default defineConfig({
   output: 'server',
   adapter: netlify(),
   trailingSlash: 'ignore',
+  // Muat halaman tujuan lebih awal (tautan yang terlihat di layar) agar klik terasa instan
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   markdown: {
     shikiConfig: {
       theme: 'github-dark',

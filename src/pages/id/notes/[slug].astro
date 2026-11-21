@@ -14,7 +14,7 @@ const lang = 'id';
 const note: Note | null = await getNoteBySlug(slug || '', lang);
 
 // If note doesn't exist, return 404
-if (!note) {
+if (!note || note.status !== 'published') {
   return Astro.redirect('/404');
 }
 
@@ -27,6 +27,9 @@ const currentLang = 'id';
 
 const title = `${note.title} - Syaiful Anam`;
 const description = note.summary || `Baca tentang ${note.title} dalam buku catatan saya.`;
+
+// Perkiraan waktu baca (200 kata/menit) dari isi yang sudah dirender
+const readMinutes = Math.max(1, Math.round(note.content.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 
 // Format date helper
 const formatDate = (dateString: string) => {
@@ -67,6 +70,7 @@ const formatDate = (dateString: string) => {
 						<time datetime={note.publishedDate} class="note-date">
 							{formatDate(note.publishedDate)}
 						</time>
+						<span class="note-read">{readMinutes} menit baca</span>
 						<span class="note-category">{note.category}</span>
 					</div>
 
@@ -342,6 +346,11 @@ const formatDate = (dateString: string) => {
 
 	.note-header {
 		margin-bottom: var(--spacing-xl);
+	}
+
+	.note-read {
+		color: var(--color-text-light);
+		font-size: 0.875rem;
 	}
 
 	.note-meta {

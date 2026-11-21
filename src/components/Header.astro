@@ -4,7 +4,9 @@ interface Props {
 	lang: string;
 }
 
-const { currentPath, lang } = Astro.props;
+const { lang } = Astro.props;
+// Halaman statis berakhiran "/": normalkan agar penanda menu aktif & tautan bahasa benar
+const currentPath = Astro.props.currentPath.replace(/(.)\/$/, '$1');
 
 // Helper function to get the base path without language prefix
 function getBasePath(path: string): string {

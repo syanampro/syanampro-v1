@@ -48,6 +48,8 @@ const formatDate = (dateString: string) => {
 					</p>
 				</div>
 
+				{totalNotes > 0 && (
+				<>
 				<div class="search-section">
 					<input
 						type="text"
@@ -67,6 +69,8 @@ const formatDate = (dateString: string) => {
 						</button>
 					))}
 				</div>
+				</>
+				)}
 
 				<!-- Skeleton loader - shown during filter/search -->
 				<div id="skeleton-container" class="skeleton-loading" aria-hidden="true">
