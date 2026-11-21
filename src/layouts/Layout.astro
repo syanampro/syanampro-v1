@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 import LoadingBar from '../components/ui/LoadingBar.astro';
 
 export interface Props {
@@ -51,11 +53,6 @@ const personSchema = {
 			gtag('config', 'G-0BP4ZVW94K');
 		</script>
 
-		<!-- Preload SF Pro fonts -->
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap" rel="stylesheet">
-
 		<title>{title}</title>
 
 	<!-- Tema diterapkan sinkron sebelum paint (is:inline = tidak ditunda) -->
@@ -101,7 +98,8 @@ const personSchema = {
 				--color-border: #e4e4e7;
 				--color-accent: #0f172a;
 				--color-accent-hover: #1e293b;
-				--font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+				--font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+				--font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 				--max-width: 768px;
 				--spacing-xs: 0.25rem;
 				--spacing-sm: 0.5rem;
@@ -183,6 +181,13 @@ const personSchema = {
 
 			.skip-link:focus {
 				top: var(--spacing-sm);
+			}
+
+			/* Lebih spesifik daripada aturan global a[href^="#"] agar teks tetap terbaca */
+			a.skip-link[href^="#"],
+			a.skip-link[href^="#"]:hover {
+				color: var(--color-background);
+				text-decoration: none;
 			}
 
 			/* Tombol kecil (salin / unduh) */
@@ -293,7 +298,9 @@ const personSchema = {
 
 			body {
 				font-family: var(--font-sans);
-				font-weight: 500;
+				font-weight: 400;
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
 				background-color: var(--color-background);
 				color: var(--color-text);
 				line-height: 1.6;
@@ -384,7 +391,7 @@ const personSchema = {
 				background-color: var(--color-surface);
 				padding: 2px 6px;
 				border-radius: 4px;
-				font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+				font-family: var(--font-mono);
 				font-size: 0.875em;
 				color: var(--color-text);
 			}
@@ -461,12 +468,17 @@ const personSchema = {
 			h1, h2, h3, h4, h5, h6 {
 				line-height: 1.2;
 				font-weight: 700;
+				letter-spacing: -0.02em;
+			}
+
+			button, input, textarea, select {
+				font-family: inherit;
 			}
 
 			h1 {
 				font-size: 2.25rem;
 				margin-bottom: var(--spacing-md);
-				font-weight: 600;
+				font-weight: 700;
 				line-height: 1.2;
 			}
 
