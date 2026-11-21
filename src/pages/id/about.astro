@@ -14,13 +14,53 @@ const description = 'Syaiful Anam, Principal Engineer di Digital360. SynmX, sebe
 	<div class="container">
 		<Header currentPath={currentPath} lang={lang} />
 
-		<main class="main-content">
+		<main id="main" class="main-content">
 			<div class="about-content">
-				<h1>Evolusi SynmX</h1>
-				<p>SynmX, sebelumnya dikenal sebagai SyanamPro, adalah evolusi brand teknologi personal saya.</p>
-				<p>Apa yang dimulai sebagai SyanamPro kini tumbuh menjadi identitas yang lebih luas, mewakili perjalanan saya di software engineering, kecerdasan buatan, sistem bisnis, dan inovasi digital.</p>
-				<p>Nama boleh berevolusi, tetapi orangnya, pengalamannya, dan komitmen membangun solusi digital yang bermakna tetap sama.</p>
-				<p class="about-quote">SyanamPro adalah awal. SynmX adalah bab berikutnya.</p>
+				<div class="about-intro">
+					<img src="/images/profile/syanampro.webp" alt="Syaiful Anam" class="about-photo" width="96" height="96" fetchpriority="high" decoding="async" />
+					<div>
+						<h1>Syaiful Anam</h1>
+						<p class="about-role">Principal Engineer di Digital360</p>
+					</div>
+				</div>
+
+				<section>
+					<h2>Evolusi SynmX</h2>
+					<p>SynmX, sebelumnya dikenal sebagai SyanamPro, adalah evolusi brand teknologi personal saya.</p>
+					<p>Apa yang dimulai sebagai SyanamPro kini tumbuh menjadi identitas yang lebih luas, mewakili perjalanan saya di software engineering, kecerdasan buatan, sistem bisnis, dan inovasi digital.</p>
+					<p>Nama boleh berevolusi, tetapi orangnya, pengalamannya, dan komitmen membangun solusi digital yang bermakna tetap sama.</p>
+					<p class="about-quote">SyanamPro adalah awal. SynmX adalah bab berikutnya.</p>
+				</section>
+
+				<section>
+					<h2>Yang saya kerjakan</h2>
+					<ul class="about-list">
+					<li><strong>Solusi web yang skalabel</strong><span>Produk full-stack yang dirancang tetap andal saat bisnis tumbuh.</span></li>
+					<li><strong>Infrastruktur digital</strong><span>Server, deployment, dan fondasi yang menjaga sistem tetap andal.</span></li>
+					<li><strong>Otomasi bisnis</strong><span>Mengubah alur kerja manual menjadi sistem yang berjalan sendiri, dengan AI bila membantu.</span></li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Pengalaman</h2>
+					<ul class="about-list">
+					<li><strong>Principal Engineer</strong><span>Digital360.id · Okt 2020 – sekarang</span></li>
+					<li><strong>Business System Manager</strong><span>Vido Garment (paruh waktu) · Okt 2022 – sekarang</span></li>
+					<li><strong>IT Support</strong><span>Gravcode Studio · Jan 2017 – Okt 2020</span></li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Pendidikan</h2>
+					<ul class="about-list">
+						<li><strong>Universitas 17 Agustus 1945 Surabaya</strong><span>Sarjana Informatika · 2018 – 2022</span></li>
+					</ul>
+				</section>
+
+				<div class="about-actions">
+					<a href="/id/journey" class="btn btn-secondary">Baca perjalanan saya</a>
+					<a href="/id/connect" class="btn btn-primary">Hubungi saya</a>
+				</div>
 			</div>
 		</main>
 
@@ -39,14 +79,90 @@ const description = 'Syaiful Anam, Principal Engineer di Digital360. SynmX, sebe
 		margin: 0 auto;
 	}
 
-	.about-content p {
+	.about-intro {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-lg);
+		margin-bottom: var(--spacing-2xl);
+	}
+
+	.about-photo {
+		width: 96px;
+		height: 96px;
+		border-radius: 50%;
+		object-fit: cover;
+		border: 2px solid var(--color-border);
+		flex-shrink: 0;
+	}
+
+	.about-intro h1 {
+		margin: 0;
+	}
+
+	.about-role {
+		margin: var(--spacing-xs) 0 0;
 		color: var(--color-text-secondary);
 		font-size: 1.125rem;
-		margin-bottom: var(--spacing-lg);
+	}
+
+	section {
+		margin-bottom: var(--spacing-2xl);
+	}
+
+	section h2 {
+		font-size: 1.25rem;
+		margin: 0 0 var(--spacing-md);
+	}
+
+	.about-content p {
+		color: var(--color-text-secondary);
+		font-size: 1.0625rem;
+		margin-bottom: var(--spacing-md);
 	}
 
 	.about-quote {
 		color: var(--color-text) !important;
 		font-weight: 600;
+	}
+
+	.about-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--spacing-md);
+	}
+
+	.about-list li {
+		display: flex;
+		flex-direction: column;
+		padding-left: var(--spacing-md);
+		border-left: 2px solid var(--color-border);
+	}
+
+	.about-list strong {
+		color: var(--color-text);
+	}
+
+	.about-list span {
+		color: var(--color-text-secondary);
+		font-size: 0.9375rem;
+	}
+
+	.about-actions {
+		display: flex;
+		gap: var(--spacing-md);
+		flex-wrap: wrap;
+	}
+
+	@media (max-width: 480px) {
+		.about-intro {
+			flex-direction: column;
+			text-align: center;
+		}
+
+		.about-actions {
+			flex-direction: column;
+		}
 	}
 </style>

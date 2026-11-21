@@ -17,7 +17,7 @@ const description = 'Connect with me to discuss technology, business, AI, and po
 	<div class="container">
 		<Header currentPath={currentPath} lang={lang} />
 
-		<main class="main-content" >
+		<main id="main" class="main-content" >
 			<div class="connect-content">
 				<h1 style="text-align: center;">Let's Connect & Learn Together</h1>
 
@@ -37,6 +37,7 @@ const description = 'Connect with me to discuss technology, business, AI, and po
 								<a href="mailto:syaifulanam@digital360.id">syaifulanam@digital360.id</a>
 							</div>
 							<p class="contact-description">For projects, partnerships, and encrypted messages</p>
+							<button type="button" class="copy-btn" data-copy="syaifulanam@digital360.id" data-done="Copied">Copy email</button>
 						</div>
 
 						<div class="contact-card">
@@ -45,6 +46,7 @@ const description = 'Connect with me to discuss technology, business, AI, and po
 								<a href="https://wa.me/6285156858298?text=Hi+Syaiful+Anam,+I'm+interested+in+discussing+business+with+Digital360" target="_blank" rel="noopener noreferrer">0851-5685-8298</a>
 							</div>
 							<p class="contact-description">For quick chats and business inquiries</p>
+							<button type="button" class="copy-btn" data-copy="0851-5685-8298" data-done="Copied">Copy number</button>
 						</div>
 					</div>
 
@@ -59,7 +61,7 @@ const description = 'Connect with me to discuss technology, business, AI, and po
 
 					<div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 24px; margin-bottom: 16px;">
 						<div style="font-family: monospace; font-size: 0.875rem; line-height: 1.8;">
-							<div style="display: grid; grid-template-columns: 120px 1fr; gap: 8px;">
+							<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px; overflow-wrap: anywhere;">
 								<strong>Name:</strong>
 								<div>Syaiful Anam</div>
 
@@ -71,11 +73,21 @@ const description = 'Connect with me to discuss technology, business, AI, and po
 
 								<strong>Key Size:</strong>
 								<div>256 bits</div>
+
+								<strong>Fingerprint:</strong>
+								<div>89B8 AE5B 0130 0D98 211F CE49 45B8 8416 EFD1 D1C3</div>
 							</div>
 						</div>
 					</div>
 
-					<div class="monospace-key" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 16px; font-family: monospace; font-size: 0.75rem; line-height: 1.5; word-break: break-all; white-space: pre-wrap; overflow-x: auto;">-----BEGIN PGP PUBLIC KEY BLOCK-----
+					<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+						<button type="button" class="copy-btn" data-copy="89B8 AE5B 0130 0D98 211F CE49 45B8 8416 EFD1 D1C3" data-done="Copied">Copy fingerprint</button>
+						<a class="copy-btn" href="/pgp-public-key.asc" download>Download public key (.asc)</a>
+					</div>
+
+					<details>
+						<summary style="cursor: pointer; margin-bottom: 12px; font-weight: 500;">Show public key</summary>
+						<div class="monospace-key" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 16px; font-family: monospace; font-size: 0.75rem; line-height: 1.5; word-break: break-all; white-space: pre-wrap; overflow-x: auto;">-----BEGIN PGP PUBLIC KEY BLOCK-----
 
 xjMEawFCLxYJKwYBBAHaRw8BAQdAMmVskUNx5KLm/4PUtaAWFXHXxx4Q0fW5
 6YtjQW1aCNXNKFN5YWlmdWwgQW5hbSA8c3lhaWZ1bGFuYW1AZGlnaXRhbDM2
@@ -92,6 +104,7 @@ HJs1/QknSKIA+JObhP6zjOmwpZfEA7NmVQ/EUabnAQD+GO9hrQrol4wmVA5c
 fK2p/VrLzwGztv0wseTiguobAQ==
 =40gt
 -----END PGP PUBLIC KEY BLOCK-----</div>
+					</details>
 
 					<p style="margin: 16px 0 0 0; font-size: 0.875rem; color: var(--color-text-secondary); font-style: italic; text-align: center;">
 						When I generate new key, the latest PGP Key will be available on this page.

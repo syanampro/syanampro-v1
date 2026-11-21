@@ -89,7 +89,7 @@ const navItems = [
 			<ul class="nav-list">
 				{navItems.map((item) => (
 					<li>
-						<a href={item.href} class={item.active ? 'active' : ''}>
+						<a href={item.href} class={item.active ? 'active' : ''} aria-current={item.active ? 'page' : undefined}>
 							{item.label}
 						</a>
 					</li>
@@ -103,7 +103,7 @@ const navItems = [
 					class="lang-toggle"
 					title={lang === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}
 				>
-					{lang === 'id' ? 'ID' : 'EN'}
+					{lang === 'id' ? <Fragment set:html={'<svg class="flag" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><clipPath id="fc"><rect width="22" height="16" rx="3"/></clipPath><g clip-path="url(#fc)"><rect width="22" height="8" fill="#e70011"/><rect y="8" width="22" height="8" fill="#fff"/></g><rect x=".5" y=".5" width="21" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-opacity=".25"/></svg>'} /> : <Fragment set:html={'<svg class="flag" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><clipPath id="fc"><rect width="22" height="16" rx="3"/></clipPath><g clip-path="url(#fc)"><rect width="22" height="16" fill="#fff"/><path d="M0 1h22M0 4.1h22M0 7.2h22M0 10.3h22M0 13.4h22" stroke="#b22234" stroke-width="1.6"/><rect width="10" height="8.6" fill="#3c3b6e"/></g><rect x=".5" y=".5" width="21" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-opacity=".25"/></svg>'} />}
 				</a>
 
 				<!-- Dark Mode Toggle -->
@@ -195,6 +195,13 @@ const navItems = [
 		background-color: transparent;
 	}
 
+	.nav-list a.active {
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 6px;
+	}
+
 	.nav-controls {
 		display: flex;
 		align-items: center;
@@ -270,12 +277,13 @@ const navItems = [
 		}
 
 		.nav-list {
-			gap: var(--spacing-sm);
+			gap: 0;
 		}
 
 		.nav-list a {
-			padding: var(--spacing-xs);
-			font-size: 0.875rem;
+			display: inline-block;
+			padding: 0.625rem 0.4rem;
+			font-size: 0.8125rem;
 		}
 
 		.nav-controls {
@@ -284,13 +292,44 @@ const navItems = [
 
 		.lang-toggle,
 		.theme-toggle {
-			width: 28px;
-			height: 28px;
+			width: 36px;
+			height: 36px;
 			font-size: 0.8125rem;
 		}
 
 		.theme-icon {
 			font-size: 0.8125rem;
+		}
+	}
+
+	/* Ponsel sempit: logo + kontrol di baris atas, menu di baris bawah (label Indonesia lebih panjang) */
+	@media (max-width: 480px) {
+		.nav {
+			flex-wrap: wrap;
+		}
+
+		.nav-right {
+			display: contents;
+		}
+
+		.nav-left {
+			order: 1;
+		}
+
+		.nav-controls {
+			order: 2;
+		}
+
+		.nav-list {
+			order: 3;
+			width: 100%;
+			justify-content: space-between;
+			margin-top: var(--spacing-xs);
+		}
+
+		.nav-list a {
+			padding: 0.625rem 0.5rem;
+			font-size: 0.875rem;
 		}
 	}
 </style>
@@ -320,7 +359,7 @@ const navItems = [
 		// Remove transition class after animation
 		setTimeout(() => {
 			document.documentElement.classList.remove('dark-mode-transition');
-		}, 200);
+		}, 350);
 	});
 
 	function updateThemeIcon() {

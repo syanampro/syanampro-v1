@@ -37,7 +37,7 @@ const formatDate = (dateString: string) => {
 	<div class="container">
 		<Header currentPath={currentPath} lang={lang} />
 
-		<main class="main-content">
+		<main id="main" class="main-content">
 			<div class="log-content">
 				<h1 style="text-align: center;">Catatan Pembelajaran Saya</h1>
 
@@ -60,7 +60,7 @@ const formatDate = (dateString: string) => {
 				<div class="filters">
 					{categories.map((category) => (
 						<button
-							class="filter-btn active"
+							class={category === 'Semua Catatan' ? 'filter-btn active' : 'filter-btn'}
 							data-category={category === 'Semua Catatan' ? 'all' : category}
 						>
 							{category}

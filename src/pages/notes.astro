@@ -70,7 +70,7 @@ const createNoteCard = (note: typeof initialNotes[0]) => `
 	<div class="container">
 		<Header currentPath={currentPath} lang={lang} />
 
-		<main class="main-content">
+		<main id="main" class="main-content">
 			<div class="log-content">
 				<h1 style="text-align: center;">My Learning Notes</h1>
 
@@ -93,7 +93,7 @@ const createNoteCard = (note: typeof initialNotes[0]) => `
 				<div class="filters">
 					{categories.map((category) => (
 						<button
-							class="filter-btn active"
+							class={category === 'All Notes' ? 'filter-btn active' : 'filter-btn'}
 							data-category={category === 'All Notes' ? 'all' : category}
 						>
 							{category}

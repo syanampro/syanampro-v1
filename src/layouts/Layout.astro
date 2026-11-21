@@ -58,8 +58,8 @@ const personSchema = {
 
 		<title>{title}</title>
 
-	<!-- Dark mode script to prevent flash - inline critical -->
-	<script>
+	<!-- Tema diterapkan sinkron sebelum paint (is:inline = tidak ditunda) -->
+	<script is:inline>
 		// Immediately apply dark mode to prevent flash
 		(function() {
 			const theme = localStorage.getItem('theme');
@@ -91,48 +91,6 @@ const personSchema = {
 
 		{person && <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />}
 
-		<!-- Dark mode script to prevent flash -->
-		<script>
-			// Immediately apply dark mode to prevent flash
-			(function() {
-				const theme = localStorage.getItem('theme');
-				if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-					document.documentElement.classList.add('dark');
-				}
-				// Mark body as ready for smooth transitions
-				document.addEventListener('DOMContentLoaded', function() {
-					document.body.classList.add('dark-mode-ready');
-				});
-			})();
-		</script>
-
-		<style is:global>
-		/* Prevent flash of unstyled content */
-		html {
-			visibility: hidden;
-		}
-		html.dark-mode-ready {
-			visibility: visible;
-		}
-	</style>
-
-	<script>
-			// Apply dark mode and make visible
-			(function() {
-				const theme = localStorage.getItem('theme');
-				if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-					document.documentElement.classList.add('dark');
-				}
-				// Make visible immediately
-				document.documentElement.classList.add('dark-mode-ready');
-				// Mark body as ready for smooth transitions
-				document.addEventListener('DOMContentLoaded', function() {
-					document.body.classList.add('dark-mode-ready');
-				});
-			})();
-		</script>
-
-		
 	<style is:global>
 			:root {
 				--color-text: #171717;
@@ -166,10 +124,6 @@ const personSchema = {
 
 			* {
 				box-sizing: border-box;
-			}
-
-			html {
-				scroll-behavior: smooth;
 			}
 
 			/* Prevent flash on dark mode toggle */
@@ -206,25 +160,135 @@ const personSchema = {
 				scroll-margin-top: 2rem;
 			}
 
-			/* No transition for structural elements during initial load */
-			html:not(.dark-mode-ready) *,
-			html:not(.dark-mode-ready) *::before,
-			html:not(.dark-mode-ready) *::after {
-				transition: none !important;
+			/* Aksesibilitas keyboard */
+			:focus-visible {
+				outline: 2px solid var(--color-accent);
+				outline-offset: 3px;
+				border-radius: 4px;
 			}
 
-			/* Only text and icons have transition during toggle */
-			.dark-mode-transition p,
-			.dark-mode-transition h1,
-			.dark-mode-transition h2,
-			.dark-mode-transition h3,
-			.dark-mode-transition h4,
-			.dark-mode-transition h5,
-			.dark-mode-transition h6,
-			.dark-mode-transition span,
-			.dark-mode-transition a,
-			.dark-mode-transition .theme-icon {
-				transition: color 0.2s ease;
+			.skip-link {
+				position: absolute;
+				left: var(--spacing-md);
+				top: -3rem;
+				z-index: 10000;
+				padding: var(--spacing-sm) var(--spacing-md);
+				background: var(--color-accent);
+				color: var(--color-background);
+				border-radius: 6px;
+				text-decoration: none;
+				font-weight: 600;
+				transition: top 0.15s ease;
+			}
+
+			.skip-link:focus {
+				top: var(--spacing-sm);
+			}
+
+			/* Tombol kecil (salin / unduh) */
+			.copy-btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-height: 32px;
+				padding: 0 var(--spacing-md);
+				border: 1px solid var(--color-border);
+				border-radius: 6px;
+				background: transparent;
+				color: var(--color-text-secondary);
+				font: inherit;
+				font-size: 0.8125rem;
+				font-weight: 500;
+				text-decoration: none;
+				cursor: pointer;
+				transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+			}
+
+			.copy-btn:hover {
+				background: var(--color-surface);
+				color: var(--color-text);
+				border-color: var(--color-text-light);
+			}
+
+			/* Tombol aksi */
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 44px;
+			padding: 0 var(--spacing-xl);
+			border-radius: 8px;
+			border: 1px solid var(--color-accent);
+			font-weight: 600;
+			font-size: 0.9375rem;
+			text-decoration: none;
+			transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+		}
+
+		.btn:hover {
+			transform: translateY(-1px);
+		}
+
+		.btn-primary {
+			background-color: var(--color-accent);
+			color: var(--color-background);
+		}
+
+		.btn-primary:hover {
+			background-color: var(--color-accent-hover);
+		}
+
+		.btn-secondary {
+			background-color: transparent;
+			color: var(--color-text);
+		}
+
+		.btn-secondary:hover {
+			background-color: var(--color-surface);
+		}
+
+			/* Ganti tema: warna latar, teks, dan garis berubah bersamaan (kelas dipasang sebentar oleh tombol tema) */
+			.dark-mode-transition,
+			.dark-mode-transition *,
+			.dark-mode-transition *::before,
+			.dark-mode-transition *::after {
+				transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease !important;
+			}
+
+			/* Pindah halaman: cross-fade native (Chrome/Edge/Safari), header tetap diam. Browser lain tetap pindah biasa. */
+			@view-transition {
+				navigation: auto;
+			}
+
+			.site-header {
+				view-transition-name: site-header;
+			}
+
+			::view-transition-old(root),
+			::view-transition-new(root) {
+				animation-duration: 0.18s;
+				animation-timing-function: ease;
+			}
+
+			/* Pengguna yang mematikan animasi di sistemnya */
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto !important;
+				}
+
+				*,
+				*::before,
+				*::after {
+					animation-duration: 0.01ms !important;
+					animation-iteration-count: 1 !important;
+					transition-duration: 0.01ms !important;
+				}
+
+				::view-transition-group(*),
+				::view-transition-old(*),
+				::view-transition-new(*) {
+					animation: none !important;
+				}
 			}
 
 			body {
@@ -445,54 +509,6 @@ const personSchema = {
 				}
 			}
 
-			/* View Transitions */
-			@keyframes fade-in {
-				from {
-					opacity: 0;
-				}
-				to {
-					opacity: 1;
-				}
-			}
-
-			@keyframes fade-out {
-				from {
-					opacity: 1;
-				}
-				to {
-					opacity: 0;
-				}
-			}
-
-			@keyframes slide-up {
-				from {
-					transform: translateY(20px);
-					opacity: 0;
-				}
-				to {
-					transform: translateY(0);
-					opacity: 1;
-				}
-			}
-
-			/* View transition animations */
-			html::view-transition-old(*) {
-				animation: fade-out 0.3s ease-out;
-			}
-
-			html::view-transition-new(*) {
-				animation: fade-in 0.3s ease-out;
-			}
-
-			/* More specific animations for main content */
-			html::view-transition-old(main) {
-				animation: fade-out 0.2s ease-out;
-			}
-
-			html::view-transition-new(main) {
-				animation: slide-up 0.3s ease-out;
-			}
-
 			/* Loading indicator for prefetch */
 			.nav-link {
 				position: relative;
@@ -549,8 +565,25 @@ const personSchema = {
 		</style>
 	</head>
 	<body>
+		<a class="skip-link" href="#main">{lang === 'id' ? 'Lompat ke konten' : 'Skip to content'}</a>
 		<LoadingBar />
 		<slot />
+
+		<script>
+			// Tombol salin: <button data-copy="teks" data-done="Tersalin">
+			document.addEventListener('click', async (e) => {
+				const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-copy]');
+				if (!btn) return;
+				try {
+					await navigator.clipboard.writeText(btn.dataset.copy || '');
+					const label = btn.textContent;
+					btn.textContent = btn.dataset.done || 'Copied';
+					setTimeout(() => { btn.textContent = label; }, 1500);
+				} catch {
+					/* clipboard ditolak: biarkan teks tetap bisa diseleksi manual */
+				}
+			});
+		</script>
 
 		<script>
 			// Handle smooth scrolling for anchor links

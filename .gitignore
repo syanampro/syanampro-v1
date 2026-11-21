@@ -36,3 +36,4 @@ encrypt_email/
 *.asc
 *.gpg
 *.pgp
+!public/pgp-public-key.asc

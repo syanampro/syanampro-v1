@@ -14,12 +14,14 @@ const description = 'Syaiful Anam is a Principal Engineer at Digital360 behind S
 	<div class="container">
 		<Header currentPath={currentPath} lang={lang} />
 
-		<main class="main-content" >
+		<main id="main" class="main-content" >
 			<div class="hero-section">
 				<img
 					src="/images/profile/syanampro.webp"
 					alt="Syaiful Anam"
 					class="profile-image"
+					fetchpriority="high"
+					decoding="async"
 					width="300"
 					height="300"
 				/>
@@ -29,6 +31,11 @@ const description = 'Syaiful Anam is a Principal Engineer at Digital360 behind S
 				<p class="hero-subtitle">
 					A lifelong builder. Applying my learnings in tech and business.
 				</p>
+
+				<div class="hero-actions">
+					<a href="/about" class="btn btn-primary">About me</a>
+					<a href="/connect" class="btn btn-secondary">Get in touch</a>
+				</div>
 
 				<div class="content-boxes">
 					<div class="content-box">
@@ -113,9 +120,17 @@ const description = 'Syaiful Anam is a Principal Engineer at Digital360 behind S
 	.hero-subtitle {
 		font-size: 1.125rem;
 		color: var(--color-text-secondary);
-		margin-bottom: var(--spacing-2xl);
+		margin-bottom: var(--spacing-xl);
 		font-weight: 400;
 		line-height: 1.5;
+	}
+
+	.hero-actions {
+		display: flex;
+		gap: var(--spacing-md);
+		justify-content: center;
+		flex-wrap: wrap;
+		margin-bottom: var(--spacing-2xl);
 	}
 
 	.content-boxes {
@@ -131,7 +146,7 @@ const description = 'Syaiful Anam is a Principal Engineer at Digital360 behind S
 		border: 1px solid var(--color-border);
 		border-radius: 6px;
 		padding: var(--spacing-lg);
-		transition: border-color 0.2s ease;
+		transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 		position: relative;
 		overflow: hidden;
 		display: flex;
@@ -139,6 +154,8 @@ const description = 'Syaiful Anam is a Principal Engineer at Digital360 behind S
 	}
 
 	.content-box:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 		border-color: var(--color-text);
 	}
 
