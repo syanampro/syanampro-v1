@@ -31,3 +31,8 @@ public/uploads/
 
 # encryption keys
 encrypt_email/
+
+# PGP key files (private keys must never be committed)
+*.asc
+*.gpg
+*.pgp
