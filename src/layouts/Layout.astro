@@ -19,7 +19,7 @@ const canonicalURL = new URL(path, Astro.site);
 const isId = path === '/id' || path.startsWith('/id/');
 const enPath = isId ? path.slice(3) || '/' : path;
 const idPath = isId ? path : (path === '/' ? '/id' : '/id' + path);
-const ogImage = new URL(image || "/images/profile/syanampro.webp", Astro.site).href;
+const ogImage = new URL(image || "/images/og.jpg", Astro.site).href;
 const personSchema = {
 	"@context": "https://schema.org",
 	"@type": "Person",
@@ -87,6 +87,8 @@ const personSchema = {
 		<meta property="og:description" content={description} />
 		<meta property="og:site_name" content="SynmX" />
 		<meta property="og:image" content={ogImage} />
+		{!image && <meta property="og:image:width" content="1200" />}
+		{!image && <meta property="og:image:height" content="630" />}
 
 		<!-- Twitter -->
 		<meta property="twitter:card" content="summary_large_image" />
