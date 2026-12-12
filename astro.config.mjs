@@ -1,10 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import dotenv from 'dotenv';
 import cloudflare from '@astrojs/cloudflare';
-
-// Load environment variables
-dotenv.config();
 
 // Use localhost for development, production URL for build
 const siteUrl = import.meta.env.PROD
