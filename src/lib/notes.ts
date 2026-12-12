@@ -1,5 +1,3 @@
-import fs from 'fs/promises';
-import path from 'path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 
@@ -49,6 +47,12 @@ marked.setOptions({
   smartypants: false
 });
 
+// Isi catatan ikut dibundel saat build (Cloudflare Workers tidak punya akses disk)
+const noteFiles = import.meta.glob('../content/notes/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const notesBySlug = new Map(
+  Object.entries(noteFiles).map(([file, text]) => [file.split('/').pop()!.replace(/\.md$/, ''), text])
+);
+
 export interface Note {
   slug: string;
   title_en: string;
@@ -70,15 +74,8 @@ export async function getAllNotes(lang: 'en' | 'id' = 'en'): Promise<Array<Omit<
   content: string;
 }>> {
   try {
-    const notesDirectory = path.join(process.cwd(), 'src/content/notes');
-    const filenames = await fs.readdir(notesDirectory);
-
-    const notes = filenames
-      .filter(filename => filename.endsWith('.md'))
-      .map(async (filename) => {
-        const slug = filename.replace(/\.md$/, '');
-        const fullPath = path.join(notesDirectory, filename);
-        const fileContents = await fs.readFile(fullPath, 'utf8');
+    const notes = [...notesBySlug]
+      .map(async ([slug, fileContents]) => {
         const { data, content } = matter(fileContents);
 
         // Use language-specific content from frontmatter, fallback to body content, then to general content field
@@ -131,8 +128,8 @@ export async function getNoteBySlug(slug: string, lang: 'en' | 'id' = 'en'): Pro
   content: string;
 } | null> {
   try {
-    const fullPath = path.join(process.cwd(), 'src/content/notes', `${slug}.md`);
-    const fileContents = await fs.readFile(fullPath, 'utf8');
+    const fileContents = notesBySlug.get(slug);
+    if (!fileContents) return null;
     const { data, content } = matter(fileContents);
 
     // Use language-specific content from frontmatter, fallback to body content, then to general content field

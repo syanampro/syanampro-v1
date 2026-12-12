@@ -2,7 +2,7 @@
 const XML_HEAD = (xsl: string) => `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="${xsl}"?>`;
 
-export const siteOf = (site?: URL) => (site?.toString().replace(/\/$/, '') || 'https://synmx.digital360.id');
+export const siteOf = (site?: URL) => (site?.toString().replace(/\/$/, '') || 'https://synmx.saamn.date');
 
 // "/about" -> "/id/about"; "/" -> "/id"
 export const idPathOf = (enPath: string) => (enPath === '/' ? '/id' : `/id${enPath}`);

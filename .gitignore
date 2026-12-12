@@ -37,3 +37,6 @@ encrypt_email/
 *.gpg
 *.pgp
 !public/pgp-public-key.asc
+
+# wrangler
+.wrangler/

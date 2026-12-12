@@ -1,20 +1,20 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import dotenv from 'dotenv';
-import netlify from '@astrojs/netlify';
+import cloudflare from '@astrojs/cloudflare';
 
 // Load environment variables
 dotenv.config();
 
 // Use localhost for development, production URL for build
 const siteUrl = import.meta.env.PROD
-  ? 'https://synmx.digital360.id'
+  ? 'https://synmx.saamn.date'
   : 'http://localhost:4321';
 
 export default defineConfig({
   site: siteUrl,
   output: 'server',
-  adapter: netlify(),
+  adapter: cloudflare({ imageService: 'compile' }),
   trailingSlash: 'ignore',
   // Muat halaman tujuan lebih awal (tautan yang terlihat di layar) agar klik terasa instan
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },

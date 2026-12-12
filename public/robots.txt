@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://synmx.digital360.id/sitemap-index.xml
+Sitemap: https://synmx.saamn.date/sitemap-index.xml
