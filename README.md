@@ -1,6 +1,6 @@
 # SynmX
 
-Website profil Syaiful Anam (Astro), tayang di https://synmx.saamn.date.
+Website profil Syaiful Anam (Astro), tayang di https://syaifulanam.com.
 
 ## Menjalankan
 

@@ -4,7 +4,7 @@ import cloudflare from '@astrojs/cloudflare';
 
 // Use localhost for development, production URL for build
 const siteUrl = import.meta.env.PROD
-  ? 'https://synmx.saamn.date'
+  ? 'https://syaifulanam.com'
   : 'http://localhost:4321';
 
 export default defineConfig({
