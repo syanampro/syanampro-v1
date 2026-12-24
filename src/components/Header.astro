@@ -4,7 +4,11 @@ interface Props {
 	lang: string;
 }
 
+import { getAllNotes } from '../lib/notes';
+
 const { lang } = Astro.props;
+// Menu Catatan baru muncul kalau sudah ada tulisan yang terbit.
+const hasNotes = (await getAllNotes(lang === 'id' ? 'id' : 'en')).length > 0;
 // Halaman statis berakhiran "/": normalkan agar penanda menu aktif & tautan bahasa benar
 const currentPath = Astro.props.currentPath.replace(/(.)\/$/, '$1');
 
@@ -69,7 +73,7 @@ const navItems = [
 		label: lang === 'id' ? 'Terhubung' : 'Connect',
 		active: getBasePath(currentPath) === '/connect'
 	},
-];
+].filter((item) => hasNotes || !item.href.endsWith('/notes'));
 ---
 
 <header class="site-header">
