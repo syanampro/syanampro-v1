@@ -36,22 +36,61 @@ const description = 'Syaiful Anam, juga dikenal sebagai syanampro, adalah Princi
 
 				<section>
 					<h2>Pengalaman</h2>
-					<ul class="about-list">
-					<li><strong>Principal Engineer</strong><span>Digital360.id (tim inti) · Okt 2020 – sekarang</span></li>
-					<li><strong>Business System Manager</strong><span>Vido Garment (paruh waktu) · Okt 2021 – sekarang</span></li>
-					<li><strong>Web Developer</strong><span>Vido Garment (paruh waktu) · Okt 2020 – Okt 2021</span></li>
-					<li><strong>Assistant System Analyst</strong><span>Gravcode Studio · Jun 2019 – Okt 2020</span></li>
-					<li><strong>IT Support &amp; WordPress Developer</strong><span>Gravcode Studio · Des 2018 – Jun 2019</span></li>
-					<li><strong>Junior Designer</strong><span>Gravcode Studio · Mar 2017 – Des 2018</span></li>
-					<li><strong>Magang</strong><span>Gravcode Studio · Jan – Feb 2017</span></li>
-					</ul>
+					<div class="experience">
+					<div class="company">
+						<div class="company-head">
+							<span class="logo-tile"><img src="/images/business/digital360-mark.png" alt="Digital360" loading="lazy" /></span>
+							<div>
+								<h3>Digital360.id</h3>
+								<p>Tim inti · Okt 2020 – sekarang</p>
+							</div>
+						</div>
+						<ol class="roles">
+							<li><strong>Principal Engineer</strong><span>Okt 2020 – sekarang</span></li>
+						</ol>
+					</div>
+					<div class="company">
+						<div class="company-head">
+							<span class="logo-tile logo-tile--fill"><img src="/images/business/vido-garment.jpg" alt="Vido Garment" loading="lazy" /></span>
+							<div>
+								<h3>Vido Garment</h3>
+								<p>Paruh waktu · Okt 2020 – sekarang</p>
+							</div>
+						</div>
+						<ol class="roles">
+							<li><strong>Business System Manager</strong><span>Okt 2021 – sekarang</span></li>
+							<li><strong>Web Developer</strong><span>Okt 2020 – Okt 2021</span></li>
+						</ol>
+					</div>
+					<div class="company">
+						<div class="company-head">
+							<span class="logo-tile"><img src="/images/business/gravcode.jpg" alt="Gravcode Studio" loading="lazy" /></span>
+							<div>
+								<h3>Gravcode Studio</h3>
+								<p>Jan 2017 – Okt 2020</p>
+							</div>
+						</div>
+						<ol class="roles">
+							<li><strong>Assistant System Analyst</strong><span>Jun 2019 – Okt 2020</span></li>
+							<li><strong>IT Support &amp; WordPress Developer</strong><span>Des 2018 – Jun 2019</span></li>
+							<li><strong>Junior Designer</strong><span>Mar 2017 – Des 2018</span></li>
+							<li><strong>Magang</strong><span>Jan – Feb 2017</span></li>
+						</ol>
+					</div>
+					</div>
 				</section>
 
 				<section>
 					<h2>Pendidikan</h2>
-					<ul class="about-list">
-						<li><strong>Universitas 17 Agustus 1945 Surabaya</strong><span>Sarjana Teknik Informatika · 2018 – 2022</span></li>
-					</ul>
+					<div class="company">
+						<div class="company-head">
+							<span class="logo-tile"><img src="/images/business/untag.png" alt="Universitas 17 Agustus 1945 Surabaya" loading="lazy" /></span>
+							<div>
+								<h3>Universitas 17 Agustus 1945 Surabaya</h3>
+								<p>Sarjana Teknik Informatika · 2018 – 2022</p>
+							</div>
+						</div>
+					</div>
 				</section>
 
 				<div class="about-actions">
@@ -120,6 +159,100 @@ const description = 'Syaiful Anam, juga dikenal sebagai syanampro, adalah Princi
 	.about-quote {
 		color: var(--color-text) !important;
 		font-weight: 600;
+	}
+
+	.experience {
+		display: grid;
+		gap: var(--spacing-lg);
+	}
+
+	.company-head {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-md);
+		margin-bottom: var(--spacing-sm);
+	}
+
+	.logo-tile {
+		flex: 0 0 56px;
+		width: 56px;
+		height: 56px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #fff;
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+		padding: 8px;
+	}
+
+	.logo-tile--fill {
+		padding: 0;
+		overflow: hidden;
+	}
+
+	.logo-tile--fill img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.logo-tile img {
+		max-width: 100%;
+		max-height: 100%;
+		object-fit: contain;
+	}
+
+	.company-head h3 {
+		margin: 0;
+		font-size: 1.125rem;
+	}
+
+	.company-head p {
+		margin: 2px 0 0;
+		font-size: 0.9375rem;
+		color: var(--color-text-secondary);
+	}
+
+	.roles {
+		list-style: none;
+		margin: 0 0 0 27px;
+		padding: 0 0 0 var(--spacing-lg);
+		border-left: 2px solid var(--color-border);
+		display: grid;
+		gap: var(--spacing-sm);
+	}
+
+	.roles li {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.roles li::before {
+		content: "";
+		position: absolute;
+		left: calc(-1 * var(--spacing-lg) - 6px);
+		top: 0.5em;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--color-background);
+		border: 2px solid var(--color-text-secondary);
+	}
+
+	.roles li:first-child::before {
+		background: var(--color-text);
+		border-color: var(--color-text);
+	}
+
+	.roles strong {
+		color: var(--color-text);
+	}
+
+	.roles span {
+		color: var(--color-text-secondary);
+		font-size: 0.9375rem;
 	}
 
 	.about-list {
