@@ -1,0 +1,94 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const currentPath = Astro.url.pathname;
+const lang = 'en';
+
+const title = 'Privacy Policy – Syaiful Anam';
+const description = 'How this site handles your data: anonymous visit statistics with Google Analytics, no accounts, no ads.';
+---
+
+<Layout title={title} description={description} lang={lang}>
+	<div class="container">
+		<Header currentPath={currentPath} lang={lang} />
+
+		<main id="main" class="main-content">
+			<div class="policy">
+				<h1>Privacy Policy</h1>
+				<p class="updated">Last updated: 24 December 2026</p>
+
+				<section>
+					<h2>The short version</h2>
+					<p>This is a personal portfolio. It has no accounts, forms, comments, or ads. The only thing it measures is anonymous visit statistics, using Google Analytics.</p>
+				</section>
+
+				<section>
+					<h2>What is collected</h2>
+					<p>When you visit, Google Analytics 4 records things like:</p>
+					<ul>
+						<li>which pages you view and for how long;</li>
+						<li>your approximate location (down to the city), derived from your IP address. Google states that Analytics 4 does not log or store IP addresses;</li>
+						<li>details about your device (such as its model, operating system, and browser) and your language;</li>
+						<li>how you arrived (for example, from a search or a link).</li>
+					</ul>
+					<p>I use this only to see which pages are read, so I can improve the site.</p>
+					<p>Data tied to individual events is kept for 2 months, and data tied to a browser or user for 14 months (the clock restarts if you visit again). Combined, anonymous reports are not affected by these limits.</p>
+				</section>
+
+				<section>
+					<h2>What is stored on your device</h2>
+					<ul>
+						<li><strong>Analytics cookies</strong> from Google, used to tell one visit from another.</li>
+						<li><strong>A theme setting</strong> (light or dark) in your browser's local storage. It stays on your device and is never sent to me.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Who else handles your data</h2>
+					<ul>
+						<li><strong>Cloudflare</strong> delivers this site. Like any host, it processes your IP address to serve pages and to protect against abuse.</li>
+						<li><strong>Google</strong> provides Analytics and the script that loads it.</li>
+					</ul>
+					<p>I do not run ads and I do not sell your data. Sites I link to (LinkedIn, GitHub, and so on) have their own policies.</p>
+				</section>
+
+				<section>
+					<h2>If you contact me</h2>
+					<p>If you email me, I keep your message only as long as I need to reply and follow up. You can encrypt it with PGP; see the <a href="/notes/cara-kirim-email-terenkripsi-pgp">guide</a>. If you message me on WhatsApp, WhatsApp's own policy applies to that conversation.</p>
+				</section>
+
+				<section>
+					<h2>Your choices</h2>
+					<ul>
+						<li>Block or delete cookies in your browser settings. The site still works.</li>
+						<li>Opt out of Google Analytics with Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">browser add-on</a>.</li>
+						<li>Ask me what I hold about you, or ask me to delete it, by email.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Contact</h2>
+					<p>Questions about this page: <a href="mailto:iam@syaifulanam.com">iam@syaifulanam.com</a>. If I change this policy, the new version will appear here with a new date.</p>
+				</section>
+			</div>
+		</main>
+
+		<Footer lang={lang} />
+	</div>
+</Layout>
+
+<style>
+	.main-content { min-height: calc(100vh - 200px); }
+	.policy { padding: var(--spacing-xl) 0; max-width: 600px; margin: 0 auto; }
+	.policy h1 { margin: 0 0 var(--spacing-xs); }
+	.policy .updated { color: var(--color-text-secondary); font-size: 0.9375rem; margin: 0 0 var(--spacing-xl); }
+	.policy section { margin-bottom: var(--spacing-xl); }
+	.policy h2 { font-size: 1.25rem; margin: 0 0 var(--spacing-md); }
+	.policy p, .policy li { color: var(--color-text-secondary); font-size: 1.0625rem; }
+	.policy p { margin-bottom: var(--spacing-md); }
+	.policy ul { margin: 0 0 var(--spacing-md); padding-left: var(--spacing-lg); display: grid; gap: var(--spacing-xs); }
+	.policy a { text-decoration: underline; }
+</style>

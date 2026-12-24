@@ -1,0 +1,94 @@
+---
+export const prerender = true;
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const currentPath = Astro.url.pathname;
+const lang = 'id';
+
+const title = 'Kebijakan Privasi – Syaiful Anam';
+const description = 'Cara situs ini menangani datamu: statistik kunjungan anonim dengan Google Analytics, tanpa akun, tanpa iklan.';
+---
+
+<Layout title={title} description={description} lang={lang}>
+	<div class="container">
+		<Header currentPath={currentPath} lang={lang} />
+
+		<main id="main" class="main-content">
+			<div class="policy">
+				<h1>Kebijakan Privasi</h1>
+				<p class="updated">Terakhir diperbarui: 24 Desember 2026</p>
+
+				<section>
+					<h2>Singkatnya</h2>
+					<p>Ini portofolio pribadi. Tidak ada akun, formulir, komentar, atau iklan. Satu-satunya yang diukur adalah statistik kunjungan anonim, memakai Google Analytics.</p>
+				</section>
+
+				<section>
+					<h2>Apa yang dikumpulkan</h2>
+					<p>Saat kamu berkunjung, Google Analytics 4 mencatat hal-hal seperti:</p>
+					<ul>
+						<li>halaman yang kamu buka dan berapa lama;</li>
+						<li>perkiraan lokasimu (sampai tingkat kota), diturunkan dari alamat IP. Google menyatakan bahwa Analytics 4 tidak mencatat atau menyimpan alamat IP;</li>
+						<li>detail perangkatmu (seperti model, sistem operasi, dan browser) serta bahasamu;</li>
+						<li>dari mana kamu datang (misalnya dari pencarian atau sebuah tautan).</li>
+					</ul>
+					<p>Saya memakainya hanya untuk melihat halaman mana yang dibaca, supaya situs ini bisa diperbaiki.</p>
+					<p>Data per peristiwa disimpan selama 2 bulan, dan data yang terkait dengan browser atau pengguna selama 14 bulan (hitungannya mulai ulang kalau kamu berkunjung lagi). Laporan gabungan yang anonim tidak terpengaruh batas ini.</p>
+				</section>
+
+				<section>
+					<h2>Apa yang tersimpan di perangkatmu</h2>
+					<ul>
+						<li><strong>Cookie analitik</strong> dari Google, untuk membedakan satu kunjungan dari yang lain.</li>
+						<li><strong>Pengaturan tema</strong> (terang atau gelap) di penyimpanan lokal browser. Ini tetap di perangkatmu dan tidak pernah dikirim kepada saya.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Siapa lagi yang menangani datamu</h2>
+					<ul>
+						<li><strong>Cloudflare</strong> menayangkan situs ini. Seperti penyedia hosting pada umumnya, ia memproses alamat IP-mu untuk melayani halaman dan melindungi dari penyalahgunaan.</li>
+						<li><strong>Google</strong> menyediakan Analytics dan skrip yang memuatnya.</li>
+					</ul>
+					<p>Saya tidak memasang iklan dan tidak menjual datamu. Situs yang saya tautkan (LinkedIn, GitHub, dan lain-lain) punya kebijakan sendiri.</p>
+				</section>
+
+				<section>
+					<h2>Kalau kamu menghubungi saya</h2>
+					<p>Kalau kamu mengirim email, pesanmu saya simpan hanya selama diperlukan untuk membalas dan menindaklanjuti. Kamu bisa mengenkripsinya dengan PGP; lihat <a href="/id/notes/cara-kirim-email-terenkripsi-pgp">panduannya</a>. Kalau kamu mengirim pesan lewat WhatsApp, percakapan itu tunduk pada kebijakan WhatsApp sendiri.</p>
+				</section>
+
+				<section>
+					<h2>Pilihanmu</h2>
+					<ul>
+						<li>Blokir atau hapus cookie lewat pengaturan browser. Situs tetap berfungsi.</li>
+						<li>Menolak Google Analytics dengan <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">pengaya browser</a> dari Google.</li>
+						<li>Tanyakan lewat email apa yang saya simpan tentangmu, atau minta saya menghapusnya.</li>
+					</ul>
+				</section>
+
+				<section>
+					<h2>Kontak</h2>
+					<p>Pertanyaan tentang halaman ini: <a href="mailto:iam@syaifulanam.com">iam@syaifulanam.com</a>. Kalau kebijakan ini berubah, versi barunya akan tampil di sini dengan tanggal baru.</p>
+				</section>
+			</div>
+		</main>
+
+		<Footer lang={lang} />
+	</div>
+</Layout>
+
+<style>
+	.main-content { min-height: calc(100vh - 200px); }
+	.policy { padding: var(--spacing-xl) 0; max-width: 600px; margin: 0 auto; }
+	.policy h1 { margin: 0 0 var(--spacing-xs); }
+	.policy .updated { color: var(--color-text-secondary); font-size: 0.9375rem; margin: 0 0 var(--spacing-xl); }
+	.policy section { margin-bottom: var(--spacing-xl); }
+	.policy h2 { font-size: 1.25rem; margin: 0 0 var(--spacing-md); }
+	.policy p, .policy li { color: var(--color-text-secondary); font-size: 1.0625rem; }
+	.policy p { margin-bottom: var(--spacing-md); }
+	.policy ul { margin: 0 0 var(--spacing-md); padding-left: var(--spacing-lg); display: grid; gap: var(--spacing-xs); }
+	.policy a { text-decoration: underline; }
+</style>
