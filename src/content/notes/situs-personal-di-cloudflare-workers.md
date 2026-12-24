@@ -67,7 +67,7 @@ content_en: |
 
   For a personal site, yes. It is fast, there is almost nothing to maintain, and the free plan comfortably covers a portfolio. I would reach for a bigger setup only when I need things a static site cannot do.
 
-  > **Note:** This article was written with the help of AI (Claude), based on my own real experience moving and running this site. Limits and prices change, so verify them on Cloudflare's pages.
+  > **Note:** This article was written with the help of AI (Claude), based on my own real experience moving and running this site. Limits and prices change, so verify them on Cloudflare's pages. I am still learning and will keep updating what I know. The notes on this site are part of that learning, so they may change as I learn more.
 content_id: |
   Situs ini berjalan di Cloudflare Workers. Saya memindahkannya dari hosting lain dan beberapa kali mengganti domainnya, jadi saya punya daftar yang cukup jelas tentang apa yang berhasil dan apa yang menjebak. Ini versi ringkasnya.
 
@@ -122,5 +122,5 @@ content_id: |
 
   Untuk situs personal, ya. Cepat, hampir tidak ada yang perlu dirawat, dan paket gratisnya cukup untuk portofolio. Saya baru akan memakai susunan yang lebih besar kalau butuh hal yang tidak bisa dilakukan situs statis.
 
-  > **Catatan:** Tulisan ini dibuat dengan bantuan AI (Claude), berdasarkan pengalaman nyata saya memindahkan dan menjalankan situs ini. Batasan dan harga bisa berubah, jadi pastikan lagi di halaman Cloudflare.
+  > **Catatan:** Tulisan ini dibuat dengan bantuan AI (Claude), berdasarkan pengalaman nyata saya memindahkan dan menjalankan situs ini. Batasan dan harga bisa berubah, jadi pastikan lagi di halaman Cloudflare. Saya juga masih terus belajar dan akan selalu memperbarui ilmu yang saya terapkan. Catatan di situs ini adalah bagian dari proses belajar saya, jadi isinya bisa berubah seiring bertambahnya pemahaman.
 ---

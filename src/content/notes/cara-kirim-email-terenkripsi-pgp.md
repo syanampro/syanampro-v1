@@ -82,7 +82,7 @@ content_en: |
 
   This key is dated 24 December 2026. If I ever replace it, the Connect page will always show the current one.
 
-  > **Note:** This article was written with the help of AI (Claude), based on my own real experience setting up and testing PGP for this site. Menu names in each app can differ between versions.
+  > **Note:** This article was written with the help of AI (Claude), based on my own real experience setting up and testing PGP for this site. Menu names in each app can differ between versions. I am still learning and will keep updating what I know. The notes on this site are part of that learning, so they may change as I learn more.
 content_id: |
   Email itu seperti kartu pos: siapa pun yang menanganinya di perjalanan bisa membacanya. Kalau kamu perlu mengirim sesuatu yang rahasia, misalnya kredensial, kontrak, atau pertanyaan sensitif, kamu bisa mengenkripsinya supaya **hanya saya yang bisa membukanya**. Panduan ini butuh sekitar sepuluh menit pada pertama kali, dan sekitar satu menit setelahnya.
 
@@ -152,5 +152,5 @@ content_id: |
 
   Kunci ini bertanggal 24 Desember 2026. Kalau suatu saat saya menggantinya, halaman Connect selalu menampilkan yang terbaru.
 
-  > **Catatan:** Tulisan ini dibuat dengan bantuan AI (Claude), berdasarkan pengalaman nyata saya menyiapkan dan menguji PGP untuk situs ini. Nama menu di tiap aplikasi bisa berbeda antar versi.
+  > **Catatan:** Tulisan ini dibuat dengan bantuan AI (Claude), berdasarkan pengalaman nyata saya menyiapkan dan menguji PGP untuk situs ini. Nama menu di tiap aplikasi bisa berbeda antar versi. Saya juga masih terus belajar dan akan selalu memperbarui ilmu yang saya terapkan. Catatan di situs ini adalah bagian dari proses belajar saya, jadi isinya bisa berubah seiring bertambahnya pemahaman.
 ---
