@@ -3,9 +3,12 @@ export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getAllNotes } from '../lib/notes';
 
 const currentPath = Astro.url.pathname;
 const lang = 'en';
+const latestNotes = (await getAllNotes(lang)).slice(0, 3);
+const formatDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 const title = 'Syaiful Anam (syanampro) – Principal Engineer & Technology Builder';
 const description = 'Syaiful Anam (syanampro) is a Principal Engineer at Digital360, building scalable web solutions, digital infrastructure, and business automation.';
@@ -30,8 +33,9 @@ const description = 'Syaiful Anam (syanampro) is a Principal Engineer at Digital
 				<h1 class="hero-heading">Hi, I'm Syaiful Anam</h1>
 				<p class="hero-aka">a.k.a. syanampro</p>
 				<p class="hero-subtitle">
-					A lifelong builder. Applying my learnings in tech and business.
+					Principal Engineer at Digital360. I build and run the systems behind B2B products, from servers to AI automation.
 				</p>
+				<p class="hero-stat">9 years of professional experience, and still learning.</p>
 
 				<div class="hero-actions">
 					<a href="/about" class="btn btn-primary">About me</a>
@@ -81,6 +85,25 @@ const description = 'Syaiful Anam (syanampro) is a Principal Engineer at Digital
 						both ventures to build, test, and deploy solutions more efficiently.
 					</p>
 				</div>
+
+				{latestNotes.length > 0 && (
+					<section class="latest-notes" aria-labelledby="latest-notes-title">
+						<h2 id="latest-notes-title">Latest notes</h2>
+						<ul>
+							{latestNotes.map((note) => (
+								<li>
+									<a href={`/notes/${note.slug}`}>
+										<time datetime={note.publishedDate}>{formatDate(note.publishedDate)}</time>
+										<strong>{note.title}</strong>
+										<span>{note.summary}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+						<a href="/notes" class="cta-link">All notes →</a>
+					</section>
+				)}
+
 			</div>
 		</main>
 		<Footer lang={lang} />
@@ -88,6 +111,51 @@ const description = 'Syaiful Anam (syanampro) is a Principal Engineer at Digital
 </Layout>
 
 <style>
+	.hero-stat {
+		margin: var(--spacing-xs) 0 var(--spacing-md);
+		color: var(--color-text);
+		font-weight: 600;
+		font-size: 1rem;
+	}
+
+	.latest-notes {
+		margin-top: var(--spacing-2xl);
+		text-align: left;
+	}
+
+	.latest-notes h2 {
+		font-size: 1.25rem;
+		margin: 0 0 var(--spacing-md);
+		text-align: center;
+	}
+
+	.latest-notes ul {
+		list-style: none;
+		margin: 0 0 var(--spacing-md);
+		padding: 0;
+		display: grid;
+		gap: var(--spacing-sm);
+	}
+
+	.latest-notes li a {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: var(--spacing-md);
+		background-color: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 6px;
+		text-decoration: none;
+		color: inherit;
+		transition: border-color 0.2s ease;
+	}
+
+	.latest-notes li a:hover { border-color: var(--color-text-secondary); }
+	.latest-notes time { font-size: 0.8125rem; color: var(--color-text-secondary); }
+	.latest-notes strong { color: var(--color-text); }
+	.latest-notes span { font-size: 0.9375rem; color: var(--color-text-secondary); }
+	.latest-notes > .cta-link { display: block; text-align: center; }
+
 	.main-content {
 		min-height: calc(100vh - 200px);
 	}
