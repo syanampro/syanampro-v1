@@ -76,12 +76,21 @@ const discussionTopics = [
 
 					<div class="contact-methods-grid">
 						<div class="contact-card">
-							<h3>Email</h3>
+							<h3>Email Pekerjaan</h3>
 							<div class="contact-email">
 								<a href="mailto:syaifulanam@digital360.id">syaifulanam@digital360.id</a>
 							</div>
-							<p class="contact-description">Untuk proyek, kemitraan, dan pesan terenkripsi</p>
+							<p class="contact-description">Untuk proyek, kemitraan, dan keperluan bisnis</p>
 							<button type="button" class="copy-btn" data-copy="syaifulanam@digital360.id" data-done="Tersalin">Salin email</button>
+						</div>
+
+						<div class="contact-card">
+							<h3>Email Urgent</h3>
+							<div class="contact-email">
+								<a href="mailto:iam@syaifulanam.com">iam@syaifulanam.com</a>
+							</div>
+							<p class="contact-description">Untuk urusan urgent dan sensitif (PGP dipersilakan)</p>
+							<button type="button" class="copy-btn" data-copy="iam@syaifulanam.com" data-done="Tersalin">Salin email</button>
 						</div>
 
 						<div class="contact-card">
@@ -407,6 +416,11 @@ ptA6mxYKopp1DK2EBA==
 		max-width: 800px;
 		margin-left: auto;
 		margin-right: auto;
+	}
+
+	/* Kartu ganjil terakhir (WhatsApp) melebar penuh agar baris tidak kosong */
+	.contact-methods-grid .contact-card:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
 	}
 
 	.contact-methods-grid .contact-card {

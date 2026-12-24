@@ -33,12 +33,21 @@ const description = 'Connect with me to discuss technology, business, AI, and po
 
 					<div class="contact-methods-grid">
 						<div class="contact-card">
-							<h3>Email</h3>
+							<h3>Work Email</h3>
 							<div class="contact-email">
 								<a href="mailto:syaifulanam@digital360.id">syaifulanam@digital360.id</a>
 							</div>
-							<p class="contact-description">For projects, partnerships, and encrypted messages</p>
+							<p class="contact-description">For projects, partnerships, and business inquiries</p>
 							<button type="button" class="copy-btn" data-copy="syaifulanam@digital360.id" data-done="Copied">Copy email</button>
+						</div>
+
+						<div class="contact-card">
+							<h3>Urgent Email</h3>
+							<div class="contact-email">
+								<a href="mailto:iam@syaifulanam.com">iam@syaifulanam.com</a>
+							</div>
+							<p class="contact-description">For urgent and sensitive matters (PGP welcome)</p>
+							<button type="button" class="copy-btn" data-copy="iam@syaifulanam.com" data-done="Copied">Copy email</button>
 						</div>
 
 						<div class="contact-card">
@@ -342,6 +351,11 @@ ptA6mxYKopp1DK2EBA==
 		max-width: 800px;
 		margin-left: auto;
 		margin-right: auto;
+	}
+
+	/* Kartu ganjil terakhir (WhatsApp) melebar penuh agar baris tidak kosong */
+	.contact-methods-grid .contact-card:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
 	}
 
 	.contact-methods-grid .contact-card {
