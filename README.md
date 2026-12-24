@@ -1,4 +1,4 @@
-# SynmX
+# syanampro
 
 Website profil Syaiful Anam (Astro), tayang di https://syaifulanam.com.
 

@@ -25,12 +25,12 @@ const personSchema = {
 	"@type": "Person",
 	"@id": new URL("/#person", Astro.site).href,
 	name: "Syaiful Anam",
-	alternateName: ["SynmX", "SyanamPro"],
+	alternateName: ["syanampro"],
 	url: Astro.site?.href,
 	jobTitle: "Principal Engineer",
 	worksFor: { "@type": "Organization", name: "Digital360", url: "https://digital360.id" },
-	description: "Syaiful Anam is a Principal Engineer at Digital360 behind SynmX, formerly known as SyanamPro, building scalable web solutions, digital infrastructure, and business automation.",
-	sameAs: ["https://www.linkedin.com/in/syanampro", "https://github.com/syanamprox"]
+	description: "Syaiful Anam (syanampro) is a Principal Engineer at Digital360, building scalable web solutions, digital infrastructure, and business automation.",
+	sameAs: ["https://www.linkedin.com/in/syanampro", "https://github.com/syanampro"]
 };
 ---
 
@@ -85,7 +85,7 @@ const personSchema = {
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:site_name" content="SynmX" />
+		<meta property="og:site_name" content="syanampro" />
 		<meta property="og:image" content={ogImage} />
 		{!image && <meta property="og:image:width" content="1200" />}
 		{!image && <meta property="og:image:height" content="630" />}
