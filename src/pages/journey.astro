@@ -107,18 +107,18 @@ const description = 'Follow my journey from multi-talented designer to tech entr
 							</div>
 
 							<div class="tools-grid">
-								<span class="tool-tag">CorelDRAW</span>
-								<span class="tool-tag">Photoshop</span>
-								<span class="tool-tag">Illustrator</span>
-								<span class="tool-tag">InDesign</span>
-								<span class="tool-tag">WordPress</span>
-								<span class="tool-tag">HTML</span>
-								<span class="tool-tag">CSS</span>
-								<span class="tool-tag">JavaScript</span>
-								<span class="tool-tag">PHP</span>
-								<span class="tool-tag">MySQL</span>
-								<span class="tool-tag">Git</span>
-								<span class="tool-tag">GitHub</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--mono" src="/images/skills/coreldraw.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />CorelDRAW</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/photoshop.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Photoshop</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/illustrator.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Illustrator</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/indesign.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />InDesign</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/wordpress.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />WordPress</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/html.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />HTML</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/css.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />CSS</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/javascript.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />JavaScript</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--wide" src="/images/skills/php.svg" alt="" width="24" height="16" loading="lazy" decoding="async" />PHP</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--wide" src="/images/skills/mysql.svg" alt="" width="24" height="16" loading="lazy" decoding="async" />MySQL</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/git.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Git</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--mono" src="/images/skills/github.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />GitHub</span>
 							</div>
 						</div>
 					</div>
@@ -150,8 +150,17 @@ const description = 'Follow my journey from multi-talented designer to tech entr
 							<p>
 								This journey not only developed my technical skills, but also built my entrepreneurial mindset.
 								From development expertise to business insights, from problem solving to strategic thinking.
-								All of this has formed a solid foundation for leading Digital360 and integrating technology into Fabrik Group.
+								All of this has formed a solid foundation for helping build Digital360 and integrating technology into Fabrik Group.
 							</p>
+							<div class="tools-grid">
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/laravel.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Laravel</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--mono" src="/images/skills/nextjs.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Next.js</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/astro.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Astro</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--mono" src="/images/skills/expo.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Expo</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/tailwind.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Tailwind CSS</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/cloudflare.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Cloudflare</span>
+							</div>
+
 						</div>
 					</div>
 				</div>
@@ -160,7 +169,7 @@ const description = 'Follow my journey from multi-talented designer to tech entr
 				<div class="conclusion">
 					<h2>The Next Journey?</h2>
 					<p>
-						From designing visual to building systems, from serving hundreds of clients to leading technology companies.
+						From designing visual to building systems, from serving hundreds of clients to building products and systems with a team at a technology company.
 						Every step opens new insights about how technology can transform industries.
 						From WordPress developer to AI-driven builder, from technical support to strategic entrepreneur.
 						The next chapter is being written, with technology and mentors as faithful companions.
@@ -643,7 +652,9 @@ const description = 'Follow my journey from multi-talented designer to tech entr
 	}
 
 	.tool-tag {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-sm);
 		padding: var(--spacing-xs) var(--spacing-md);
 		background-color: var(--color-surface);
 		border: 1px solid var(--color-border);
@@ -657,6 +668,20 @@ const description = 'Follow my journey from multi-talented designer to tech entr
 	.tool-tag:hover {
 		border-color: var(--color-accent);
 		color: var(--color-text);
+	}
+
+	.tool-icon {
+		width: 16px;
+		height: 16px;
+		flex-shrink: 0;
+	}
+
+	.tool-icon--wide {
+		width: 24px;
+	}
+
+	:global(.dark) .tool-icon--mono {
+		filter: invert(1);
 	}
 
 	.career-progression {

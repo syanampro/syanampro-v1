@@ -107,18 +107,18 @@ const description = 'Ikuti perjalanan saya dari desainer multitalenta hingga ent
 							</div>
 
 							<div class="tools-grid">
-								<span class="tool-tag">CorelDRAW</span>
-								<span class="tool-tag">Photoshop</span>
-								<span class="tool-tag">Illustrator</span>
-								<span class="tool-tag">InDesign</span>
-								<span class="tool-tag">WordPress</span>
-								<span class="tool-tag">HTML</span>
-								<span class="tool-tag">CSS</span>
-								<span class="tool-tag">JavaScript</span>
-								<span class="tool-tag">PHP</span>
-								<span class="tool-tag">MySQL</span>
-								<span class="tool-tag">Git</span>
-								<span class="tool-tag">GitHub</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--mono" src="/images/skills/coreldraw.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />CorelDRAW</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/photoshop.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Photoshop</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/illustrator.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Illustrator</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/indesign.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />InDesign</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/wordpress.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />WordPress</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/html.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />HTML</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/css.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />CSS</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/javascript.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />JavaScript</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--wide" src="/images/skills/php.svg" alt="" width="24" height="16" loading="lazy" decoding="async" />PHP</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--wide" src="/images/skills/mysql.svg" alt="" width="24" height="16" loading="lazy" decoding="async" />MySQL</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/git.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Git</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--mono" src="/images/skills/github.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />GitHub</span>
 							</div>
 						</div>
 					</div>
@@ -152,8 +152,17 @@ const description = 'Ikuti perjalanan saya dari desainer multitalenta hingga ent
 							<p>
 								Perjalanan ini tidak hanya mengasah kemampuan teknis saya, tetapi juga membangun pola pikir entrepreneur.
 								Dari keahlian pengembangan hingga wawasan bisnis, dari pemecahan masalah hingga pemikiran strategis.
-								Semua ini membentuk fondasi yang kokoh untuk memimpin Digital360 dan mengintegrasikan teknologi ke Fabrik Group.
+								Semua ini membentuk fondasi yang kokoh untuk ikut membangun Digital360 dan mengintegrasikan teknologi ke Fabrik Group.
 							</p>
+							<div class="tools-grid">
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/laravel.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Laravel</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--mono" src="/images/skills/nextjs.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Next.js</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/astro.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Astro</span>
+								<span class="tool-tag"><img class="tool-icon tool-icon--mono" src="/images/skills/expo.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Expo</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/tailwind.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Tailwind CSS</span>
+								<span class="tool-tag"><img class="tool-icon" src="/images/skills/cloudflare.svg" alt="" width="16" height="16" loading="lazy" decoding="async" />Cloudflare</span>
+							</div>
+
 						</div>
 					</div>
 				</div>
@@ -162,7 +171,7 @@ const description = 'Ikuti perjalanan saya dari desainer multitalenta hingga ent
 				<div class="conclusion">
 					<h2>Perjalanan Berikutnya?</h2>
 					<p>
-						Dari mendesain visual hingga membangun sistem, dari melayani ratusan klien hingga memimpin perusahaan teknologi.
+						Dari mendesain visual hingga membangun sistem, dari melayani ratusan klien hingga membangun produk dan sistem bersama tim di perusahaan teknologi.
 						Setiap langkah membuka wawasan baru tentang bagaimana teknologi dapat mengubah industri.
 						Dari WordPress developer hingga AI-driven builder, dari technical support hingga strategic entrepreneur.
 						Babak berikutnya sedang ditulis, dengan teknologi dan mentor sebagai teman setia.
@@ -697,7 +706,9 @@ const description = 'Ikuti perjalanan saya dari desainer multitalenta hingga ent
 	}
 
 	.tool-tag {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-sm);
 		padding: var(--spacing-xs) var(--spacing-md);
 		background-color: var(--color-surface);
 		border: 1px solid var(--color-border);
@@ -711,6 +722,20 @@ const description = 'Ikuti perjalanan saya dari desainer multitalenta hingga ent
 	.tool-tag:hover {
 		border-color: var(--color-accent);
 		color: var(--color-text);
+	}
+
+	.tool-icon {
+		width: 16px;
+		height: 16px;
+		flex-shrink: 0;
+	}
+
+	.tool-icon--wide {
+		width: 24px;
+	}
+
+	:global(.dark) .tool-icon--mono {
+		filter: invert(1);
 	}
 
 	/* Responsive design */
