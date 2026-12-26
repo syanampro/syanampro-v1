@@ -40,3 +40,6 @@ encrypt_email/
 
 # wrangler
 .wrangler/
+
+# gambar pratinjau catatan: dibuat ulang oleh `npm run build` (scripts/make-og.mjs)
+public/images/og/

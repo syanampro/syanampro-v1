@@ -27,13 +27,16 @@ const relatedNotes = allNotes.filter(n => n.category === note.category && n.slug
 const currentPath = Astro.url.pathname;
 const currentLang = 'en';
 
-const title = `${note.title} - Syaiful Anam`;
+// Google memotong title di sekitar 60 karakter: buang akhiran merek bila terlalu panjang
+const fullTitle = `${note.title} - Syaiful Anam`;
+const title = fullTitle.length <= 60 ? fullTitle : note.title;
 const description = note.summary || `Read about ${note.title} in my notebook.`;
 
 // Perkiraan waktu baca (200 kata/menit) dari isi yang sudah dirender
 const readMinutes = Math.max(1, Math.round(note.content.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 
-const schema = articleSchema(note, 'en', Astro.site);
+const ogPath = `/images/og/en/${slug}.png`;
+const schema = articleSchema(note, 'en', Astro.site, new URL(ogPath, Astro.site).href);
 const published = isoDate(note.publishedDate);
 const modified = isoDate(note.updatedDate) || published;
 
@@ -47,7 +50,7 @@ const formatDate = (dateString: string) => {
 };
 ---
 
-<Layout title={title} description={description} lang={currentLang} type="article" publishedTime={published} modifiedTime={modified} jsonLd={schema}>
+<Layout title={title} description={description} lang={currentLang} type="article" image={ogPath} publishedTime={published} modifiedTime={modified} jsonLd={schema}>
 	<div class="container">
 		<Header currentPath={currentPath} lang={currentLang} />
 
@@ -102,6 +105,7 @@ const formatDate = (dateString: string) => {
 				<footer class="note-footer">
 					<div class="note-navigation">
 						<a href="/notes" class="back-link">← Back to all notes</a>
+						<button type="button" class="copy-link" data-done="Link copied">Copy link</button>
 					</div>
 				</footer>
 			</article>
@@ -136,6 +140,22 @@ const formatDate = (dateString: string) => {
 		</main>
 		<Footer lang={currentLang} />
 	</div>
+
+	<script>
+		// Salin tautan kanonik catatan ke clipboard dan beri umpan balik singkat
+		const copyBtn = document.querySelector<HTMLButtonElement>('.copy-link');
+		copyBtn?.addEventListener('click', async () => {
+			const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href || location.href;
+			try {
+				await navigator.clipboard.writeText(url);
+				const label = copyBtn.textContent;
+				copyBtn.textContent = copyBtn.dataset.done || 'Copied';
+				setTimeout(() => { copyBtn.textContent = label; }, 2000);
+			} catch {
+				window.prompt('URL', url);
+			}
+		});
+	</script>
 
 	<script>
 		// Skeleton loading for view transitions
@@ -513,6 +533,32 @@ const formatDate = (dateString: string) => {
 	.note-footer {
 		border-top: 1px solid var(--color-border);
 		padding-top: var(--spacing-lg);
+	}
+
+	.note-navigation {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-md);
+		flex-wrap: wrap;
+	}
+
+	.copy-link {
+		font: inherit;
+		font-size: 0.9375rem;
+		font-weight: 500;
+		color: var(--color-text-secondary);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		padding: 6px 14px;
+		cursor: pointer;
+		transition: color 0.2s ease, border-color 0.2s ease;
+	}
+
+	.copy-link:hover {
+		color: var(--color-text);
+		border-color: var(--color-accent);
 	}
 
 	.back-link {
