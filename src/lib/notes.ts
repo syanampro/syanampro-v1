@@ -60,6 +60,7 @@ export interface Note {
   category: string;
   status: 'draft' | 'published';
   publishedDate: string;
+  updatedDate?: string; // opsional di frontmatter; dipakai untuk dateModified dan lastmod
   summary_en?: string;
   summary_id?: string;
   tags: string[];
@@ -99,6 +100,7 @@ export async function getAllNotes(lang: 'en' | 'id' = 'en'): Promise<Array<Omit<
             : (data.summary_id || data.summary || ''),
           tags: Array.isArray(data.tags) ? data.tags : [],
           headerImage: data.headerImage || '',
+          updatedDate: data.updatedDate ? String(data.updatedDate instanceof Date ? data.updatedDate.toISOString().slice(0, 10) : data.updatedDate) : '',
           content: marked(rawContent),
           // Keep original fields for reference
           title_en: data.title_en || data.title || '',
@@ -149,6 +151,7 @@ export async function getNoteBySlug(slug: string, lang: 'en' | 'id' = 'en'): Pro
       summary: lang === 'en' ? (data.summary_en || data.summary || '') : (data.summary_id || data.summary || ''),
       tags: Array.isArray(data.tags) ? data.tags : [],
       headerImage: data.headerImage || '',
+          updatedDate: data.updatedDate ? String(data.updatedDate instanceof Date ? data.updatedDate.toISOString().slice(0, 10) : data.updatedDate) : '',
       content: marked(rawContent),
       // Keep original fields for reference
       title_en: data.title_en || data.title || '',

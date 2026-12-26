@@ -4,6 +4,8 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import Skeleton from '../../../components/ui/Skeleton.astro';
 import { getNoteBySlug, getAllNotes, type Note } from '../../../lib/notes';
+import NoteToc from '../../../components/NoteToc.astro';
+import { articleSchema, isoDate } from '../../../lib/seo';
 
 export const prerender = false;
 
@@ -31,6 +33,10 @@ const description = note.summary || `Baca tentang ${note.title} dalam buku catat
 // Perkiraan waktu baca (200 kata/menit) dari isi yang sudah dirender
 const readMinutes = Math.max(1, Math.round(note.content.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 
+const schema = articleSchema(note, 'id', Astro.site);
+const published = isoDate(note.publishedDate);
+const modified = isoDate(note.updatedDate) || published;
+
 // Format date helper
 const formatDate = (dateString: string) => {
   return new Date(dateString).toLocaleDateString('id-ID', {
@@ -41,7 +47,7 @@ const formatDate = (dateString: string) => {
 };
 ---
 
-<Layout title={title} description={description} lang={currentLang}>
+<Layout title={title} description={description} lang={currentLang} type="article" publishedTime={published} modifiedTime={modified} jsonLd={schema}>
 	<div class="container">
 		<Header currentPath={currentPath} lang={currentLang} />
 
@@ -86,6 +92,8 @@ const formatDate = (dateString: string) => {
 						</div>
 					)}
 				</header>
+
+				<NoteToc html={note.content} label="Isi catatan" />
 
 				<div class="note-content">
 					<div set:html={note.content}></div>

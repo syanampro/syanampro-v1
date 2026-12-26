@@ -1,0 +1,53 @@
+---
+// Daftar isi dari heading h2 pada HTML catatan yang sudah dirender (id sudah dibuat oleh renderer marked).
+interface Props { html: string; label: string }
+const { html, label } = Astro.props;
+
+const strip = (s: string) => s.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+const items = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: strip(m[2]) })).filter((i) => i.text);
+---
+
+{items.length >= 3 && (
+	<nav class="note-toc" aria-label={label}>
+		<p class="toc-title">{label}</p>
+		<ol>
+			{items.map((i) => <li><a href={`#${i.id}`}>{i.text}</a></li>)}
+		</ol>
+	</nav>
+)}
+
+<style>
+	.note-toc {
+		margin: 0 0 var(--spacing-xl);
+		padding: var(--spacing-md) var(--spacing-lg);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+	}
+	.toc-title {
+		margin: 0 0 var(--spacing-sm);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-secondary);
+	}
+	.note-toc ol {
+		margin: 0;
+		padding-left: 1.25rem;
+		display: grid;
+		gap: 4px;
+	}
+	.note-toc li { color: var(--color-text-light); }
+	.note-toc a,
+	.note-toc a[href^="#"] {
+		color: var(--color-text-secondary);
+		text-decoration: none;
+		font-size: 0.9375rem;
+	}
+	.note-toc a:hover,
+	.note-toc a[href^="#"]:hover {
+		color: var(--color-text);
+		text-decoration: underline;
+	}
+</style>

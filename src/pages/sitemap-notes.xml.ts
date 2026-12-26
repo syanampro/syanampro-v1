@@ -8,5 +8,5 @@ export const GET: APIRoute = async ({ site }) => {
 	const base = siteOf(site);
 	const notes = await getAllNotes('en'); // hanya yang berstatus published
 
-	return xmlResponse(urlset(notes.map((n) => pairEntries(base, `/notes/${n.slug}`, w3cDate(n.publishedDate))).join('\n')));
+	return xmlResponse(urlset(notes.map((n) => pairEntries(base, `/notes/${n.slug}`, w3cDate(n.updatedDate || n.publishedDate))).join('\n')));
 };
